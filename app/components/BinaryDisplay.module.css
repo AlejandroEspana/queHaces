@@ -1,0 +1,54 @@
+.container {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 24px;
+  margin-top: 40px;
+  box-shadow: 0 8px 0 var(--tile-border);
+  text-align: center;
+}
+
+.title {
+  color: var(--primary-color);
+  font-size: 24px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.codeBox {
+  background: var(--text-primary);
+  color: var(--success-color);
+  padding: 20px;
+  border-radius: 12px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  min-height: 100px;
+}
+
+.fragment {
+  display: inline-block;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.fragment.new {
+  animation: highlightNew 1s ease-in-out;
+}
+
+@keyframes highlightNew {
+  0% { background: var(--success-color); color: var(--text-primary); transform: scale(1.1); }
+  100% { background: rgba(255, 255, 255, 0.1); color: var(--success-color); transform: scale(1); }
+}
+
+.emptyState {
+  color: rgba(255, 255, 255, 0.3);
+  font-style: italic;
+  width: 100%;
+}

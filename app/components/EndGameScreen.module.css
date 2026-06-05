@@ -1,0 +1,61 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2s ease-in;
+}
+
+.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.content {
+  max-width: 800px;
+  padding: 40px;
+  text-align: center;
+}
+
+.solemnText {
+  font-family: 'Georgia', serif;
+  font-size: 20px;
+  line-height: 1.8;
+  color: #ffb3b3;
+  margin-bottom: 40px;
+  animation: slowFadeIn 4s ease-in-out forwards;
+  animation-delay: 1s;
+  opacity: 0;
+}
+
+.solemnText p {
+  margin-bottom: 16px;
+}
+
+.binaryCode {
+  font-family: 'Courier New', Courier, monospace;
+  color: #ff4d4d;
+  font-size: 14px;
+  line-height: 1.6;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid #800000;
+  word-break: break-all;
+  animation: slowFadeIn 4s ease-in-out forwards;
+  animation-delay: 3s;
+  opacity: 0;
+}
+
+@keyframes slowFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

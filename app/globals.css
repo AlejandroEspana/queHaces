@@ -1,0 +1,114 @@
+:root {
+  /* Color Palette - Cartoon/Playful */
+  --bg-color: #f0f8ff;
+  --text-primary: #333333;
+  --text-secondary: #555555;
+  --card-bg: #ffffff;
+  
+  --primary-color: #ff6b6b;
+  --primary-shadow: #e05252;
+  --secondary-color: #4ecdc4;
+  --secondary-shadow: #3baba3;
+  
+  --success-color: #a8e6cf;
+  --success-shadow: #8bd2b9;
+  
+  --tile-bg: #f5f5f5;
+  --tile-border: #e0e0e0;
+  --tile-text: #333;
+  
+  --font-family: 'Inter', 'Outfit', sans-serif;
+  
+  /* Transition Variables */
+  --transition-speed: 0.3s;
+}
+
+/* Dark Mode Transition variables */
+.end-game {
+  --bg-color: #1a0505;
+  --text-primary: #ff4d4d;
+  --text-secondary: #cc0000;
+  --card-bg: #2a0a0a;
+  --primary-color: #800000;
+  --secondary-color: #4d0000;
+  --tile-bg: #330000;
+  --tile-border: #4d0000;
+  --tile-text: #ff4d4d;
+  transition: all 4s ease-in-out;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+}
+
+/* Base button styles */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: bold;
+  font-family: var(--font-family);
+  transition: transform 0.1s, box-shadow 0.1s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button:active {
+  transform: translateY(4px);
+  box-shadow: 0 0px 0 0;
+}
+
+/* Utility Animations */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop {
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-in-out both;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--secondary-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
