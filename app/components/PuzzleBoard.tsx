@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { wordsData, GRID_ROWS, GRID_COLS } from '../data';
+import { wordsData, GRID_ROWS, GRID_COLS, fullBinaryCode } from '../data';
 import BinaryDisplay from './BinaryDisplay';
 import EndGameScreen from './EndGameScreen';
 import styles from './PuzzleBoard.module.css';
@@ -13,6 +13,7 @@ export default function PuzzleBoard() {
   const [selectedWord, setSelectedWord] = useState<number | null>(null);
   const [inputValue, setInputValue] = useState('');
   const [isShaking, setIsShaking] = useState(false);
+  const [newlyDiscovered, setNewlyDiscovered] = useState<number | null>(null);
 
   useEffect(() => {
     const savedProgress = localStorage.getItem('scrabblePuzzleProgress');
@@ -31,6 +32,10 @@ export default function PuzzleBoard() {
       const newProgress = [...discoveredWords, wordId];
       setDiscoveredWords(newProgress);
       localStorage.setItem('scrabblePuzzleProgress', JSON.stringify(newProgress));
+      
+      // Trigger cascade animation
+      setNewlyDiscovered(wordId);
+      setTimeout(() => setNewlyDiscovered(null), 2000); // clear after animation completes
     }
   };
 
@@ -43,7 +48,7 @@ export default function PuzzleBoard() {
   };
 
   const resetProgress = () => {
-    if (confirm('¿Estás seguro de que quieres reiniciar todo el progreso?')) {
+    if (confirm('¿Estás seguro de que quieres reiniciar todo el progreso y recargar la página?')) {
       setDiscoveredWords([]);
       setRevealedExtraHints([]);
       localStorage.removeItem('scrabblePuzzleProgress');
@@ -86,8 +91,6 @@ export default function PuzzleBoard() {
     }
   });
 
-  const allFragments = wordsData.flatMap(w => w.binaryFragments);
-
   // Build grid data
   const gridCells = Array.from({ length: GRID_ROWS }, () => Array(GRID_COLS).fill(null));
   
@@ -97,9 +100,14 @@ export default function PuzzleBoard() {
       const c = word.dir === 'H' ? word.col + i : word.col;
       
       if (!gridCells[r][c]) {
-        gridCells[r][c] = { isActive: true, words: [word.id], char: '', startWordId: null };
+        gridCells[r][c] = { isActive: true, words: [word.id], char: '', startWordId: null, charIndex: i, parentWord: word };
       } else {
         gridCells[r][c].words.push(word.id);
+        // Prioritize the newly discovered word for the animation index
+        if (newlyDiscovered === word.id) {
+          gridCells[r][c].charIndex = i;
+          gridCells[r][c].parentWord = word;
+        }
       }
       
       if (i === 0) {
@@ -127,8 +135,8 @@ export default function PuzzleBoard() {
             <div 
               className={styles.grid}
               style={{
-                gridTemplateRows: `repeat(${GRID_ROWS}, 1fr)`,
-                gridTemplateColumns: `repeat(${GRID_COLS}, 1fr)`
+                gridTemplateRows: `repeat(${GRID_ROWS}, minmax(32px, 1fr))`,
+                gridTemplateColumns: `repeat(${GRID_COLS}, minmax(32px, 1fr))`
               }}
             >
               {gridCells.map((row, rIdx) => 
@@ -137,17 +145,24 @@ export default function PuzzleBoard() {
                     return <div key={`${rIdx}-${cIdx}`} className={styles.cell} />;
                   }
 
-                  // Determine colors based on state
+                  // Determine classes
                   let cellClass = styles.cell + ' ' + styles.active;
                   if (cell.char) cellClass += ' ' + styles.discovered;
                   if (selectedWord && cell.words.includes(selectedWord)) cellClass += ' ' + styles.highlighted;
+                  
+                  // If it's part of the newly discovered word, add pop animation
+                  let animStyle = {};
+                  if (newlyDiscovered !== null && cell.words.includes(newlyDiscovered)) {
+                     cellClass += ' ' + styles.pop;
+                     animStyle = { animationDelay: `${cell.charIndex * 0.08}s` };
+                  }
 
                   return (
                     <div 
                       key={`${rIdx}-${cIdx}`} 
                       className={cellClass}
+                      style={animStyle}
                       onClick={() => {
-                        // Priority to undiscovered words when clicking intersections
                         const undiscovered = cell.words.filter((id: number) => !discoveredWords.includes(id));
                         if (undiscovered.length > 0) {
                           onCellClick(undiscovered[0]);
@@ -181,8 +196,8 @@ export default function PuzzleBoard() {
           <div className={styles.sidePanel}>
             <h3 className={styles.sidePanelTitle}>Pistas Extra</h3>
             {revealedExtraHints.length === 0 ? (
-              <p style={{color: 'var(--text-secondary)', fontStyle: 'italic', fontSize: '14px', textAlign: 'center'}}>
-                Aquí aparecerán las pistas extra que solicites.
+              <p style={{color: 'rgba(255,255,255,0.6)', fontStyle: 'italic', fontSize: '15px', textAlign: 'center', marginTop: '20px'}}>
+                Aquí aparecerán las pistas extra que solicites en los acertijos.
               </p>
             ) : (
               revealedExtraHints.map(id => {
@@ -190,7 +205,7 @@ export default function PuzzleBoard() {
                 if (!w || !w.extraHint) return null;
                 return (
                   <div key={id} className={styles.extraHintItem}>
-                    <strong>Palabra #{id}:</strong> {w.extraHint}
+                    <strong>Pista #{id}:</strong> {w.extraHint}
                   </div>
                 );
               })
@@ -212,10 +227,11 @@ export default function PuzzleBoard() {
               <input 
                 type="text" 
                 className={styles.modalInput} 
-                placeholder="Escribe la palabra..." 
+                placeholder="Escribe tu respuesta..." 
                 value={inputValue}
                 onChange={e => setInputValue(e.target.value)}
                 autoFocus
+                autoComplete="off"
               />
               <div className={styles.modalActions}>
                 <button type="button" className={styles.btnSecondary} onClick={() => setSelectedWord(null)}>
@@ -227,7 +243,7 @@ export default function PuzzleBoard() {
                   </button>
                 )}
                 <button type="submit" className={styles.btnPrimary}>
-                  Adivinar
+                  ¡Adivinar!
                 </button>
               </div>
             </form>
@@ -235,7 +251,7 @@ export default function PuzzleBoard() {
         </div>
       )}
 
-      <EndGameScreen isVisible={isGameComplete} fullBinaryCode={allFragments} />
+      <EndGameScreen isVisible={isGameComplete} fullBinaryCode={fullBinaryCode} />
     </>
   );
 }

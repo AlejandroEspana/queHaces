@@ -24,6 +24,8 @@ const allBinary = [
   "01000011", "01010100", "01001101", "00111101"
 ];
 
+export const fullBinaryCode = allBinary;
+
 const wordDefinitions = [
   { id: 1, word: "KNOTTING", originalText: "Knotting", hint: "Tu categoría favorita jeje", r: 2, c: 20, dir: 'V' as const },
   { id: 2, word: "FLUFF", originalText: "Fluff", hint: "Ahora sí tu categoría favorita", r: 17, c: 0, dir: 'H' as const },

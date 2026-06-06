@@ -24,12 +24,12 @@ export default function EndGameScreen({ isVisible, fullBinaryCode }: EndGameScre
     <div className={`${styles.overlay} ${isVisible ? styles.visible : ''}`}>
       <div className={styles.content}>
         <div className={styles.solemnText}>
-          <p>La biblioteca guarda sus secretos en sesenta y cuatro cámaras.</p>
-          <p>Quien desee entrar deberá recorrer sus pasillos en sentido contrario.</p>
-          <p>Mas cuidado: los registros no hablan con su propia voz.</p>
-          <p>El Archivista presta la suya a cada palabra.</p>
-          <p>Cuando la voz sea retirada, los ocho monarcas despertarán uno por uno.</p>
-          <p>Solo entonces el sendero olvidado volverá a mostrarse.</p>
+          <p>Primero escucha a los ocho reyes.</p>
+          <p>Después visita las sesenta y cuatro cámaras.</p>
+          <p>Luego busca al ARCHIVIST y descubre qué palabras no le pertenecen.</p>
+          <p>Cuando su voz desaparezca, camina hacia atrás por los pasillos.</p>
+          <p>Finalmente vuelve a las cámaras donde comenzó todo.</p>
+          <p>La salida siempre estuvo allí.</p>
         </div>
         
         <div className={styles.binaryCode}>
